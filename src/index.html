@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Agenda Turnos - Portal Ambulatorio</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="card">
+    <h1>Agenda Turnos</h1>
+    <p>Estado general del servicio: <span class="badge">Operativo (entorno local)</span></p>
+    <p><a href="verificacion.html">Ir a verificacion.html</a></p>
+
+    <h2>Especialidades y horarios simulados</h2>
+    <table>
+      <thead>
+        <tr><th>Especialidad</th><th>Profesional</th><th>Bloques disponibles</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Medicina General</td><td>Dra. Soto</td><td>09:00, 10:30, 15:00</td></tr>
+        <tr><td>Pediatria</td><td>Dr. Rojas</td><td>11:00, 14:30</td></tr>
+        <tr><td>Kinesiologia</td><td>Lic. Vera</td><td>08:30, 16:00</td></tr>
+      </tbody>
+    </table>
+
+    <h2>Solicitud de hora (referencial / no funcional)</h2>
+    <form onsubmit="event.preventDefault(); document.getElementById('msg').textContent = 'Solicitud registrada en vista local de prueba (sin persistencia).';">
+      <label>Nombre paciente <input type="text" required placeholder="Ej. Camila Perez" /></label>
+      <label>Especialidad
+        <select>
+          <option>Medicina General</option>
+          <option>Pediatria</option>
+          <option>Kinesiologia</option>
+        </select>
+      </label>
+      <label>Horario <input type="text" value="10:30" /></label>
+      <button type="submit">Solicitar hora</button>
+    </form>
+    <p id="msg"></p>
+  </div>
+</body>
+</html>

@@ -1,0 +1,10 @@
+services:
+  # Servicio web estatico de Agenda Turnos publicado en localhost:8080
+  agenda-turnos:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: agenda-turnos-web
+    ports:
+      - "8080:80"
+    restart: unless-stopped
